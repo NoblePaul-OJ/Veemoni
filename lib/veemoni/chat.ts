@@ -185,9 +185,9 @@ function formatReference() {
 function parseIntent(text: string, contacts: Contact[]): ParsedIntent {
   const normalized = text.trim().replace(/\s+/g, " ");
   const patterns = [
-    /^send\s+(?:₦|ngn\s*)?([\d,]+(?:\.\d{1,2})?)\s+(?:to\s+)?(.+?)(?:\s+for\s+(.+))?$/i,
-    /^transfer\s+(?:₦|ngn\s*)?([\d,]+(?:\.\d{1,2})?)\s+(?:to\s+)?(.+?)(?:\s+for\s+(.+))?$/i,
-    /^pay\s+(?:₦|ngn\s*)?([\d,]+(?:\.\d{1,2})?)\s+(?:to\s+)?(.+?)(?:\s+for\s+(.+))?$/i
+    /^send\s+(?:\u20a6|ngn\s*)?([\d,]+(?:\.\d{1,2})?)\s+(?:to\s+)?(.+?)(?:\s+for\s+(.+))?$/i,
+    /^transfer\s+(?:\u20a6|ngn\s*)?([\d,]+(?:\.\d{1,2})?)\s+(?:to\s+)?(.+?)(?:\s+for\s+(.+))?$/i,
+    /^pay\s+(?:\u20a6|ngn\s*)?([\d,]+(?:\.\d{1,2})?)\s+(?:to\s+)?(.+?)(?:\s+for\s+(.+))?$/i
   ];
 
   for (const pattern of patterns) {

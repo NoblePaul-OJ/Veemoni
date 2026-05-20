@@ -169,9 +169,7 @@ export function WalletShell({
                         <div className="avatar">{contact.accent}</div>
                         <div>
                           <strong>{contact.name}</strong>
-                          <span>
-                            {contact.handle} · {contact.status}
-                          </span>
+                          <span>{contact.handle} - {contact.status}</span>
                         </div>
                       </div>
                       <span className="badge">Ready</span>
@@ -199,9 +197,7 @@ export function WalletShell({
                           <div className="avatar">{transfer.recipientName.slice(0, 2).toUpperCase()}</div>
                           <div>
                             <strong>{transfer.recipientName}</strong>
-                            <span>
-                              {transfer.note} · {transfer.reference}
-                            </span>
+                            <span>{transfer.note} - {transfer.reference}</span>
                           </div>
                         </div>
                         <div style={{ textAlign: "right" }}>
