@@ -1,11 +1,61 @@
 {
   "version": 4,
-  "routes": {},
+  "routes": {
+    "/_not-found": {
+      "initialStatus": 404,
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/_not-found",
+      "dataRoute": "/_not-found.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/",
+      "dataRoute": "/index.rsc",
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    }
+  },
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "8301f38bc87473b6b86b8c37c9a9707a",
-    "previewModeSigningKey": "266589361f4c9f6b0cb270b486c5762b922aea46954055f093e7510974922369",
-    "previewModeEncryptionKey": "1322ffb939721f84e3ce233a5f4072394bb6bdbd14fb1088dd39f55680cbf278"
+    "previewModeId": "c77bfa48529a3a09c47128ac743464a1",
+    "previewModeSigningKey": "80bde35ef2eee92fe69efc065b7c6c57ef4cafb8ec3c189807bd8418dfc5513e",
+    "previewModeEncryptionKey": "7446548cf112fd9db6ee67137d3f6027eadd8152f490d6272cee93ddeef4c3a6"
   }
 }

@@ -70,6 +70,134 @@ textarea {
   gap: 20px;
 }
 
+.auth-screen {
+  width: min(1180px, 100%);
+  min-height: calc(100vh - 48px);
+  display: grid;
+  place-items: center;
+}
+
+.auth-card {
+  width: min(540px, 100%);
+  padding: 28px;
+  display: grid;
+  gap: 20px;
+}
+
+.auth-card-center {
+  text-align: center;
+  justify-items: center;
+}
+
+.auth-hero {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.auth-hero p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.auth-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.auth-tab,
+.auth-link,
+.ghost-button {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.auth-tab {
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+.auth-tab.is-active,
+.auth-tab:hover,
+.auth-link:hover,
+.ghost-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(99, 230, 190, 0.3);
+  background: rgba(99, 230, 190, 0.08);
+}
+
+.auth-form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.field input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  padding: 15px 16px;
+  border-radius: 18px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus {
+  border-color: rgba(99, 230, 190, 0.4);
+}
+
+.auth-submit {
+  border: 0;
+  border-radius: 18px;
+  padding: 16px 18px;
+  cursor: pointer;
+  color: #041019;
+  font-weight: 700;
+  background: linear-gradient(135deg, #7c8dff 0%, #63e6be 100%);
+  box-shadow: 0 12px 34px rgba(99, 230, 190, 0.26);
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.auth-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.auth-link,
+.ghost-button {
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+
 .hero {
   display: grid;
   gap: 14px;
@@ -175,6 +303,14 @@ textarea {
   background: rgba(255, 255, 255, 0.04);
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.chat-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .status-pill .spark {
@@ -519,6 +655,10 @@ textarea {
     padding: 14px;
   }
 
+  .auth-card {
+    padding: 20px;
+  }
+
   .chat-head,
   .panel-head,
   .messages,
@@ -534,12 +674,19 @@ textarea {
     flex-direction: column;
   }
 
+  .chat-actions,
+  .auth-switches {
+    width: 100%;
+  }
+
   .composer-row {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .composer button {
+  .composer button,
+  .auth-submit,
+  .ghost-button {
     width: 100%;
   }
 
