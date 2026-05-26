@@ -66,11 +66,13 @@ export async function loadState(): Promise<AppState> {
       throw profileResult.error ?? contactsResult.error ?? messagesResult.error ?? transfersResult.error;
     }
 
+    const contacts = mergeSeedContacts((contactsResult.data ?? []).map(normalizeContact));
+
     return buildState({
       connected: true,
       mode: "supabase",
       profile: normalizeProfile(profileResult.data),
-      contacts: (contactsResult.data ?? []).map(normalizeContact),
+      contacts,
       messages: (messagesResult.data ?? []).map(normalizeMessage),
       transfers: (transfersResult.data ?? []).map(normalizeTransfer)
     });
@@ -156,6 +158,22 @@ export async function persistState(
   }
 }
 
+export async function updateProfile(updates: { ownerName: string; handle: string }): Promise<AppState> {
+  const current = await loadState();
+  const ownerName = updates.ownerName.trim() || current.profile.ownerName;
+  const handleInput = updates.handle.trim() || current.profile.handle;
+  const handle = handleInput.startsWith("@") ? handleInput : `@${handleInput}`;
+
+  return persistState({
+    ...current,
+    profile: {
+      ...current.profile,
+      ownerName,
+      handle
+    }
+  });
+}
+
 function normalizeProfile(data: Record<string, unknown>): WalletProfile {
   return {
     id: String(data.id ?? "wallet-demo"),
@@ -174,6 +192,18 @@ function normalizeContact(data: Record<string, unknown>): Contact {
     status: String(data.status ?? ""),
     accent: String(data.accent ?? "CT")
   };
+}
+
+function mergeSeedContacts(contacts: Contact[]) {
+  const byHandle = new Map(contacts.map((contact) => [contact.handle.toLowerCase(), contact]));
+
+  for (const contact of seedContacts) {
+    if (!byHandle.has(contact.handle.toLowerCase())) {
+      byHandle.set(contact.handle.toLowerCase(), contact);
+    }
+  }
+
+  return [...byHandle.values()].sort((left, right) => left.name.localeCompare(right.name));
 }
 
 function normalizeMessage(data: Record<string, unknown>): Message {

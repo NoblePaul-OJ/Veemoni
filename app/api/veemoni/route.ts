@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAppState, processMessage } from "@/lib/data";
+import { getAppState, processMessage, updateProfile } from "@/lib/data";
 
 export async function GET() {
   const state = await getAppState();
@@ -12,5 +12,18 @@ export async function POST(request: Request) {
 
   return NextResponse.json(result, {
     status: result.error ? 400 : 200
+  });
+}
+
+export async function PATCH(request: Request) {
+  const payload = (await request.json().catch(() => ({}))) as { ownerName?: string; handle?: string };
+  const state = await updateProfile({
+    ownerName: payload.ownerName ?? "",
+    handle: payload.handle ?? ""
+  });
+
+  return NextResponse.json({
+    state,
+    notice: "Profile updated."
   });
 }

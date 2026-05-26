@@ -22,11 +22,9 @@ export function VeemoniApp({ initialState }: Props) {
     inputRef.current?.focus();
   }, [auth.session]);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const payload = message.trim();
-    if (!payload) {
+  async function submitMessage(payload: string) {
+    const cleanPayload = payload.trim();
+    if (!cleanPayload) {
       return;
     }
 
@@ -35,7 +33,7 @@ export function VeemoniApp({ initialState }: Props) {
         const response = await fetch("/api/veemoni", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: payload })
+          body: JSON.stringify({ message: cleanPayload })
         });
 
         const result = (await response.json()) as ChatResult;
@@ -50,6 +48,34 @@ export function VeemoniApp({ initialState }: Props) {
       } catch (error) {
         const body = error instanceof Error ? error.message : "Unable to reach the demo engine.";
         setNotice({ title: "Transfer error", body });
+      }
+    });
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    submitMessage(message);
+  }
+
+  async function handleProfileSave(ownerName: string, handle: string) {
+    startTransition(async () => {
+      try {
+        const response = await fetch("/api/veemoni", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ownerName, handle })
+        });
+        const result = (await response.json()) as ChatResult;
+
+        if (!response.ok) {
+          throw new Error(result.error ?? "Unable to update profile.");
+        }
+
+        setState(result.state);
+        setNotice({ title: "Profile saved", body: result.notice });
+      } catch (error) {
+        const body = error instanceof Error ? error.message : "Unable to update profile.";
+        setNotice({ title: "Profile error", body });
       }
     });
   }
@@ -80,15 +106,6 @@ export function VeemoniApp({ initialState }: Props) {
     return <AuthScreen {...auth} />;
   }
 
-  const profileName =
-    auth.session.user.user_metadata.full_name ||
-    auth.session.user.email?.split("@")[0] ||
-    state.profile.ownerName;
-
-  const profileHandle = auth.session.user.email
-    ? `@${auth.session.user.email.split("@")[0]}`
-    : state.profile.handle;
-
   return (
     <WalletShell
       inputRef={inputRef}
@@ -97,10 +114,10 @@ export function VeemoniApp({ initialState }: Props) {
       notice={notice}
       onMessageChange={setMessage}
       onPromptSelect={handlePromptSelect}
+      onProfileSave={handleProfileSave}
+      onSendMoney={submitMessage}
       onSignOut={handleSignOut}
       onSubmit={handleSubmit}
-      profileHandle={profileHandle}
-      profileName={profileName}
       sessionEmail={auth.session.user.email ?? "unknown@veemoni.app"}
       state={state}
     />

@@ -1,0 +1,41 @@
+# Node modules
+node_modules
+
+# Next.js build output
+.next
+
+# Local env files
+.env.local
+.env.*.local
+
+# Build outputs
+/out
+/dist
+/build
+
+# Tooling
+.pnp.*
+.parcel-cache
+.turbo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDEs and OS
+.DS_Store
+.vscode
+.idea
+
+# Coverage
+coverage
+
+# Misc
+*.local
+
+# Production
+.out
+
+# Keep duplicates removed and both sides preserved

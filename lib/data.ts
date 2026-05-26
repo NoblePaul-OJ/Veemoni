@@ -1,2 +1,2 @@
 export { processMessage } from "@/lib/veemoni/chat";
-export { getAppState } from "@/lib/veemoni/state";
+export { getAppState, updateProfile } from "@/lib/veemoni/state";

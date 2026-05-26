@@ -1,4 +1,4 @@
-// File: C:\Users\USER\Veemoni\app\page.tsx
+// File: C:\Users\HP\Desktop\Veemoni (2)\Veemoni\app\page.tsx
 import * as entry from '../../../app/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

@@ -1,35 +1,15 @@
 {
   "pages": {
-    "/_not-found/page": [
-      "static/chunks/webpack-c042ca735a68d6ec.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-4f212684648fcab9.js",
-      "static/chunks/main-app-7caeae088d635e0a.js",
-      "static/chunks/app/_not-found/page-a6ebf0d5f813fddd.js"
-    ],
-    "/api/veemoni/route": [
-      "static/chunks/webpack-c042ca735a68d6ec.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-4f212684648fcab9.js",
-      "static/chunks/main-app-7caeae088d635e0a.js",
-      "static/chunks/app/api/veemoni/route-61fa30f99ffdef1f.js"
-    ],
     "/layout": [
-      "static/chunks/webpack-c042ca735a68d6ec.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-4f212684648fcab9.js",
-      "static/chunks/main-app-7caeae088d635e0a.js",
-      "static/css/0bb6cfdecf11e698.css",
-      "static/chunks/app/layout-15d2536c1a0a46be.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/css/app/layout.css",
+      "static/chunks/app/layout.js"
     ],
     "/page": [
-      "static/chunks/webpack-c042ca735a68d6ec.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-4f212684648fcab9.js",
-      "static/chunks/main-app-7caeae088d635e0a.js",
-      "static/chunks/44530001-841e3dca2e3e1a0b.js",
-      "static/chunks/826-8fb2073e6c721420.js",
-      "static/chunks/app/page-2bd0691b983a5eb9.js"
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/page.js"
     ]
   }
 }
